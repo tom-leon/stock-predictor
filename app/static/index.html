@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock news predictions</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --page: #eef1f4;
+    --sheet: #ffffff;
+    --ink: #17202b;
+    --muted: #5a6573;
+    --rule: #d6dce3;
+    --right: #12724a;
+    --wrong: #b3261e;
+    --notice: #7a4f00;
+    --notice-bg: #fff1cc;
+    --meter: #3d5a80;
+    --news: Charter, "Iowan Old Style", Georgia, serif;
+    --ui: "Avenir Next", Avenir, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 16px/1.45 var(--ui);
+    font-variant-numeric: tabular-nums;
+  }
+  main { max-width: 1120px; margin: 0 auto; padding: 32px 24px 80px; }
+  h1 { font: 600 28px/1.2 var(--ui); margin: 0; }
+  h2 { font: 600 20px/1.25 var(--ui); margin: 48px 0 16px; }
+  p { margin: 0; }
+  a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--ink); }
+  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 14px; }
+
+  .status { margin-top: 6px; }
+  .problem { color: var(--wrong); }
+
+  .notice {
+    display: flex; gap: 12px; align-items: flex-start;
+    margin-top: 20px; padding: 14px 18px;
+    background: var(--notice-bg); color: var(--notice);
+    border-left: 5px solid var(--notice);
+  }
+  .notice svg { flex: none; margin-top: 2px; }
+  .notice strong { display: block; font-size: 17px; }
+  .notice code { font: inherit; font-weight: 600; }
+
+  /* Scoreboard */
+  .meters { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .meter { background: var(--sheet); border: 1px solid var(--rule); padding: 20px 24px 24px; }
+  .meter .tally { font: 600 30px/1.15 var(--ui); margin-top: 4px; }
+  .meter .tally span { font-weight: 400; color: var(--muted); }
+  .bar { position: relative; height: 14px; margin-top: 26px; background: var(--page); }
+  .bar .fill { height: 100%; background: var(--meter); }
+  .bar .coin { position: absolute; left: 50%; top: -8px; bottom: -8px; border-left: 2px solid var(--ink); }
+  .bar .coin span {
+    position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+    white-space: nowrap; font-size: 13px; color: var(--muted);
+  }
+  table { border-collapse: collapse; width: 100%; background: var(--sheet); border: 1px solid var(--rule); margin-top: 24px; }
+  th, td { text-align: left; padding: 10px 24px; border-top: 1px solid var(--rule); }
+  th { font-weight: 600; border-top: 0; }
+  .empty { background: var(--sheet); border: 1px solid var(--rule); padding: 24px; }
+
+  /* One card per news item */
+  .card {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px;
+    background: var(--sheet); border: 1px solid var(--rule);
+    padding: 24px; margin-bottom: 16px;
+  }
+  .ticker { font: 700 15px/1 var(--ui); letter-spacing: 0.04em; }
+  .card h3 { font: 700 23px/1.25 var(--news); margin: 8px 0 14px; overflow-wrap: anywhere; }
+  .times { display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; font-size: 14px; }
+  .times dt { color: var(--muted); }
+  .times dd { margin: 0; }
+  .late { display: inline-block; margin-top: 10px; padding: 3px 9px; background: var(--notice-bg); color: var(--notice); font-size: 14px; font-weight: 600; }
+  .call { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--rule); }
+  .call .says { font: 600 19px/1.3 var(--ui); }
+  .call .reason { font: 16px/1.55 var(--news); margin-top: 6px; max-width: 60ch; overflow-wrap: anywhere; }
+
+  .stops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; }
+  .stop { position: relative; padding: 26px 24px 0 0; }
+  .stop::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; border-top: 2px solid var(--rule); }
+  .stop:last-child::before { right: 24px; }
+  .stop::after {
+    content: ""; position: absolute; left: 0; top: 0; width: 12px; height: 12px;
+    border: 2px solid var(--muted); border-radius: 50%; background: var(--sheet);
+  }
+  .stop.before::after { background: var(--ink); border-color: var(--ink); }
+  .stop.right::after { background: var(--right); border-color: var(--right); }
+  .stop.wrong::after { background: var(--wrong); border-color: var(--wrong); }
+  .stop .name { font-weight: 600; }
+  .stop .price { font: 600 22px/1.2 var(--ui); margin: 10px 0 6px; }
+  .stop .verdict { font-weight: 700; margin-top: 10px; }
+  .stop.right .verdict { color: var(--right); }
+  .stop.wrong .verdict { color: var(--wrong); }
+  .stop .waiting { margin-top: 10px; color: var(--muted); }
+  .moves { display: grid; grid-template-columns: 1fr max-content; gap: 0 12px; margin: 0; font-size: 14px; }
+  .from-open { margin-top: 8px; font-size: 14px; color: var(--muted); }
+  .from-open b { color: var(--ink); font-weight: 600; }
+  .moves dt { color: var(--muted); }
+  .moves dd { margin: 0; text-align: right; }
+  .moves .versus { font-weight: 600; color: var(--ink); }
+
+  @media (max-width: 860px) {
+    main { padding: 20px 16px 60px; }
+    .meters { grid-template-columns: 1fr; gap: 16px; }
+    .card { grid-template-columns: 1fr; gap: 24px; padding: 18px; }
+    th, td { padding: 10px 12px; }
+  }
+  @media (max-width: 520px) {
+    .stops { grid-template-columns: 1fr; }
+    .stop { padding: 0 0 22px 28px; }
+    .stop::before { left: 7px; right: auto; top: 0; bottom: 0; border-top: 0; border-left: 2px solid var(--rule); }
+    .stop:last-child::before { right: auto; bottom: 22px; }
+    .stop::after { top: 4px; }
+    .stop .price { margin-top: 4px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Stock news predictions</h1>
+  <p class="status muted" id="status">Loading</p>
+  <div id="notice"></div>
+
+  <h2>How often the AI was right</h2>
+  <div id="scoreboard"></div>
+
+  <h2>News and predictions</h2>
+  <div id="cards"></div>
+</main>
+
+<script>
+const text = value => String(value).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const money = value => "$" + value.toFixed(2);
+const signed = value => (value > 0 ? "+" : value < 0 ? "−" : "") + Math.abs(value).toFixed(2) + "%";
+const moment = iso => new Date(iso).toLocaleString(undefined, {
+  weekday: "short", day: "numeric", month: "short", year: "numeric",
+  hour: "numeric", minute: "2-digit", second: "2-digit", timeZoneName: "short",
+});
+const tradingDay = iso => new Date(iso + "T12:00:00").toLocaleDateString(undefined, {
+  weekday: "short", day: "numeric", month: "short",
+});
+
+function ago(iso) {
+  const minutes = Math.round((Date.now() - new Date(iso)) / 60000);
+  if (minutes < 1) return "just now";
+  if (minutes < 60) return `${minutes} min ago`;
+  return `${Math.round(minutes / 60)} h ago`;
+}
+
+function gap(fromIso, toIso) {
+  const minutes = Math.round((new Date(toIso) - new Date(fromIso)) / 60000);
+  if (minutes < 60) return `${minutes} min`;
+  if (minutes < 60 * 48) return `${Math.round(minutes / 60)} h`;
+  return `${Math.round(minutes / 1440)} days`;
+}
+
+function meter(name, tally) {
+  if (!tally.total) {
+    return `<div class="meter"><p class="muted">${name}</p><p class="tally"><span>Nothing checked yet</span></p></div>`;
+  }
+  const share = Math.round(tally.right / tally.total * 100);
+  return `<div class="meter">
+    <p class="muted">${name}</p>
+    <p class="tally">Right ${tally.right} of ${tally.total} <span>(${share}%)</span></p>
+    <div class="bar"><div class="fill" style="width:${share}%"></div><div class="coin"><span>coin flip, 50%</span></div></div>
+  </div>`;
+}
+
+function tallyCell(tally) {
+  return tally.total ? `${tally.right} of ${tally.total}` : `<span class="muted">none yet</span>`;
+}
+
+function scoreboard(board) {
+  if (!board.first_close.total && !board.week.total) {
+    return `<p class="empty">No prediction has been checked yet. A result appears after the first market close that follows a prediction.</p>`;
+  }
+  const rows = board.by_confidence
+    .filter(row => row.first_close.total || row.week.total)
+    .map(row => `<tr><td>${row.label}</td><td>${tallyCell(row.first_close)}</td><td>${tallyCell(row.week)}</td></tr>`)
+    .join("");
+  const late = board.late ? `<p class="muted small" style="margin-top:12px">${board.late} late ${board.late === 1 ? "prediction is" : "predictions are"} left out.</p>` : "";
+  return `<div class="meters">${meter("At the first close after the news", board.first_close)}${meter("One trading week later", board.week)}</div>
+    <table><thead><tr><th>When the AI said it was</th><th>Right at the first close</th><th>Right one week later</th></tr></thead><tbody>${rows}</tbody></table>${late}`;
+}
+
+function stop(name, check, extra = "") {
+  if (!check) {
+    return `<div class="stop"><p class="name">${name}</p><p class="waiting">Waiting for this day's closing price</p></div>`;
+  }
+  return `<div class="stop ${check.right ? "right" : "wrong"}">
+    <p class="name">${name}</p>
+    <p class="muted small">${tradingDay(check.day)} close</p>
+    <p class="price">${money(check.price)}</p>
+    <dl class="moves">
+      <dt>Stock</dt><dd>${signed(check.stock_pct)}</dd>
+      <dt>Market</dt><dd>${signed(check.market_pct)}</dd>
+      <dt class="versus">Stock vs market</dt><dd class="versus">${signed(check.vs_market)}</dd>
+    </dl>
+    ${extra}
+    <p class="verdict">${check.right ? "✓ AI was right" : "✗ AI was wrong"}</p>
+  </div>`;
+}
+
+function card(c) {
+  const before = c.result.before
+    ? `<div class="stop before"><p class="name">Before the news</p><p class="muted small">${tradingDay(c.result.before.day)} close</p><p class="price">${money(c.result.before.price)}</p></div>`
+    : `<div class="stop"><p class="name">Before the news</p><p class="waiting">Waiting for prices</p></div>`;
+  const week = c.result.week;
+  const fromOpen = week
+    ? `<p class="from-open">Bought at the ${tradingDay(week.open_day)} open instead: <b>${signed(week.from_open_vs_market)}</b> vs market</p>`
+    : "";
+  const more = c.reports > 1 ? ` and ${c.reports - 1} more` : "";
+  return `<article class="card">
+    <div>
+      <p class="ticker">${text(c.ticker)}</p>
+      <h3>${text(c.title)}</h3>
+      <dl class="times">
+        <dt>News first out</dt><dd>${moment(c.first_out_at)} (<a href="${text(c.first_url)}" target="_blank" rel="noopener">first report</a>${more})</dd>
+        <dt>Prediction made</dt><dd>${moment(c.predicted_at)}</dd>
+      </dl>
+      ${c.late ? `<p class="late">Late: made ${gap(c.first_out_at, c.predicted_at)} after the news, not counted</p>` : ""}
+      <div class="call">
+        <p class="says">${c.direction === "up" ? "▲ Will beat the market" : "▼ Will trail the market"}, ${c.confidence}% sure</p>
+        <p class="reason">${text(c.reason)}</p>
+      </div>
+    </div>
+    <div class="stops">
+      ${before}
+      ${stop("First close after", c.result.first_close)}
+      ${stop("One week later", week, fromOpen)}
+    </div>
+  </article>`;
+}
+
+const KEY_ICON = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>`;
+
+async function load() {
+  const data = await (await fetch("/api/cards")).json();
+  const checked = data.last_check.at ? `Last checked ${ago(data.last_check.at)}.` : "First check is running.";
+  const problems = data.last_check.problems.map(p => `<br><span class="problem">${text(p)}</span>`).join("");
+  document.getElementById("status").innerHTML =
+    `${checked} ${data.headlines} news items read, ${data.waiting} waiting for the AI.${problems}`;
+  document.getElementById("notice").innerHTML = data.has_key ? "" :
+    `<div class="notice">${KEY_ICON}<div><strong>No predictions until a Claude API key is added</strong>
+     News is being collected. To start predictions, paste a key into the <code>.env</code> file in the project folder and restart the app.</div></div>`;
+  document.getElementById("scoreboard").innerHTML = scoreboard(data.scoreboard);
+  document.getElementById("cards").innerHTML = data.cards.length
+    ? data.cards.map(card).join("")
+    : `<p class="empty">No big news yet. A card appears here when the AI finds big news about a company on the watchlist.</p>`;
+}
+
+load();
+setInterval(load, 60000);
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+[project]
+name = "stock-predictor"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["anthropic", "fastapi", "uvicorn"]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

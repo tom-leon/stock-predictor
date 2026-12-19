@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<rss version="2.0">
+    <channel>
+        <copyright>Copyright (c) 2026 Yahoo Inc. All rights reserved.</copyright>
+        <description>Latest Financial News for NVDA</description>
+        <image>
+            <height>45</height>
+            <link>http://finance.yahoo.com/q/h?s=NVDA</link>
+            <title>Yahoo! Finance: NVDA News</title>
+            <url>https://s.yimg.com/rz/stage/p/yahoo_finance_en-US_h_p_finance_2.png</url>
+            <width>144</width>
+        </image>
+        <item>
+            <description>Nvidia's stock is down big and trades at low earnings multiples, but the picture is complicated.</description>
+            <guid isPermaLink="false">5d1807a3-7d23-37bd-a943-e0d916975497</guid>
+            <link>https://www.fool.com/investing/2026/12/19/is-nvidia-stock-a-steal-at-usd137-before-2027-here-s-what-the-valuation-says/?.tsrc=rss</link>
+            <pubDate>Sat, 19 Dec 2026 17:53:01 +0000</pubDate>
+            <title>Is Nvidia Stock a Steal at $137 Before 2027? Here's What the Valuation Says.</title>
+        </item>
+        <item>
+            <description>Key TakeawaysGoldman Sachs’ Ben Snider said AI capital spending accounts for about half of S&amp;P 500 earnings growth in 2026, with Nvidia alone driving about a quarter of it. That money comes from Microsoft, Meta, Alphabet and Amazon, and it lands as revenue at suppliers like Nvidia.</description>
+            <guid isPermaLink="false">f1d799f6-373b-3cc8-9115-5b76513d2d73</guid>
+            <link>https://www.tikr.com/blog/ai-capex-is-about-half-of-sp-earnings-growth-in-2026-per-goldman-any-capex-cut-hits-the-whole-index?ref=yahoofinance&amp;tlnk=yf-261219-mrh65fh9&amp;.tsrc=rss</link>
+            <pubDate>Sat, 19 Dec 2026 15:52:08 +0000</pubDate>
+            <title>AI Capex Is “About Half of S&amp;P Earnings Growth in 2026,” per Goldman. Any Capex Cut Hits the Whole Index</title>
+        </item>
+        <item>
+            <description>Key TakeawaysJosh Brown said Nvidia could pay a hypothetical $50 billion fine and move on, but a data center moratorium would be a bigger problem. Nvidia held $52.</description>
+            <guid isPermaLink="false">f0fe4c3a-c07d-3cac-bc59-c7c6f35e6f4b</guid>
+            <link>https://www.tikr.com/blog/nvidia-can-pay-a-50-billion-fine-per-josh-brown-a-data-center-moratorium-is-the-real-threat?ref=yahoofinance&amp;tlnk=yf-261219-w7ccfj73&amp;.tsrc=rss</link>
+            <pubDate>Sat, 19 Dec 2026 15:21:38 +0000</pubDate>
+            <title>Nvidia Can Pay a “$50 Billion Fine,” per Josh Brown. A Data Center Moratorium Is the Real Threat</title>
+        </item>
+        <item>
+            <description>Nvidia’s 40% valuation reset has not just reshaped headline indices. It has shaken how investors think about AI-linked growth and the risks that come with it. That mix of dependence and doubt can create opportunity for anyone tracking the companies most exposed to this AI buildout story. This article walks through 3 stocks from our US AI-linked large-cap screener that are closely tied to the same forces now driving Nvidia’s fortunes. The stocks highlighted below are only a starter set, while...</description>
+            <guid isPermaLink="false">2a03a06e-79cc-3f07-8647-0c5ca77912ef</guid>
+            <link>https://finance.yahoo.com/technology/ai/articles/nvidia-selloff-puts-palo-alto-150932159.html?.tsrc=rss</link>
+            <pubDate>Sat, 19 Dec 2026 15:09:32 +0000</pubDate>
+            <title>Nvidia Selloff Puts Palo Alto Networks Stock And AI Software Growth Back On Watch</title>
+        </item>
+        <item>
+            <description>Key TakeawaysBlackRock’s Rick Rieder said on CNBC’s Closing Bell on Dec. 17 that AI is “driving a third of the growth of the economy” and matters more to markets than the Fed does.</description>
+            <guid isPermaLink="false">1d72b60c-d9eb-357d-af82-1c85cda65b1f</guid>
+            <link>https://www.tikr.com/blog/ai-is-driving-a-third-of-the-growth-of-the-economy-per-rick-rieder-a-capex-pause-hits-everyone?ref=yahoofinance&amp;tlnk=yf-261219-m9cfjwf2&amp;.tsrc=rss</link>
+            <pubDate>Sat, 19 Dec 2026 15:07:30 +0000</pubDate>
+            <title>AI Is “Driving a Third of the Growth of the Economy,” per Rick Rieder. A Capex Pause Hits Everyone</title>
+        </item>
+        <item>
+            <description>Huawei wants to double its AI chip output next year, but a bottleneck far from the processors themselves could decide whether that target holds. Nvidia investors may be watching the wrong risk in China.</description>
+            <guid isPermaLink="false">89d4e4f1-9e18-3d3f-b97d-1739ce7a991d</guid>
+            <link>https://247wallst.com/investing/2026/12/19/nvidias-biggest-china-rival-plans-to-double-its-ai-chip-shipments/?.tsrc=rss</link>
+            <pubDate>Sat, 19 Dec 2026 14:52:40 +0000</pubDate>
+            <title>Nvidia’s Biggest China Rival Plans to Double Its AI Chip Shipments</title>
+        </item>
+        <item>
+            <description>Nvidia rebounded incredibly the last time it finished a year in the red.</description>
+            <guid isPermaLink="false">db031fda-dcc3-3a17-bf05-787c471c62e6</guid>
+            <link>https://www.fool.com/investing/2026/12/19/nvidia-is-having-its-worst-year-since-2022-history-says-this-is-what-happens-next/?.tsrc=rss</link>
+            <pubDate>Sat, 19 Dec 2026 14:50:02 +0000</pubDate>
+            <title>Nvidia Is Having Its Worst Year Since 2022. History Says This Is What Happens Next.</title>
+        </item>
+        <item>
+            <description>Key TakeawaysNvidia has reportedly proposed keeping ownership of the servers it places with cloud providers outside the US and taking roughly the first $5 an hour of GPU rental revenue. That would leave CoreWeave, Nebius and IREN with whatever revenue is left after Nvidia’s cut, and Nvidia would keep the most profitable part of a GPU cloud.</description>
+            <guid isPermaLink="false">85ed2746-8f9f-388c-92d5-42a5b4e3800c</guid>
+            <link>https://www.tikr.com/blog/nvidia-reportedly-wants-the-first-5-an-hour-from-cloud-partners-gpus-thats-a-squeeze-on-coreweave-and-nebius?ref=yahoofinance&amp;tlnk=yf-261219-54gf7p2w&amp;.tsrc=rss</link>
+            <pubDate>Sat, 19 Dec 2026 13:36:25 +0000</pubDate>
+            <title>Nvidia Reportedly Wants the First $5 an Hour From Cloud Partners’ GPUs. That’s a Squeeze on CoreWeave and Nebius</title>
+        </item>
+        <item>
+            <description>Trading now extends well beyond traditional market hours, and it could affect how you invest.</description>
+            <guid isPermaLink="false">710ab4a6-2d68-3e66-b9d1-92a7230e670f</guid>
+            <link>https://www.fool.com/investing/2026/12/19/trading-day-doesn-t-end-closing-bell-anymore-what-that-mean-for-you/?.tsrc=rss</link>
+            <pubDate>Sat, 19 Dec 2026 13:20:02 +0000</pubDate>
+            <title>The Trading Day Doesn’t End at the Closing Bell Anymore. What's That Mean for You?</title>
+        </item>
+        <item>
+            <description>Here's how to build a basic dividend portfolio using only three stocks.</description>
+            <guid isPermaLink="false">8df86ce9-712a-3ff7-98ca-0b1e9492423e</guid>
+            <link>https://www.fool.com/investing/2026/12/19/3-dividend-stocks-to-buy-in-2027-and-hold-until-2032-or-later/?.tsrc=rss</link>
+            <pubDate>Sat, 19 Dec 2026 13:20:02 +0000</pubDate>
+            <title>3 Dividend Stocks to Buy in 2027 and Hold Until 2032 (or Later)</title>
+        </item>
+        <item>
+            <description>Wall Street analysts recently issued a slew of new ratings and price targets on the stock.</description>
+            <guid isPermaLink="false">4dd8fb67-0c07-392a-a0b7-a75dfe5cc515</guid>
+            <link>https://www.fool.com/investing/2026/12/19/what-usd6500-investment-anthropic-stock-worth-over-18-months-wall-street/?.tsrc=rss</link>
+            <pubDate>Sat, 19 Dec 2026 13:50:01 +0000</pubDate>
+            <title>Here's What a $6,500 Investment in Anthropic Stock Could Be Worth Over the Next 18 Months, According to Wall Street</title>
+        </item>
+        <item>
+            <description>Collecting data and developing autonomous technology will play a huge role for companies like Rivian, and it could catch up to Tesla faster than you might think.</description>
+            <guid isPermaLink="false">254d6992-83bb-3c52-981d-b6646f7c6037</guid>
+            <link>https://www.fool.com/investing/2026/12/19/rivian-catching-up-to-tesla-faster-than-you-might-think/?.tsrc=rss</link>
+            <pubDate>Sat, 19 Dec 2026 13:50:01 +0000</pubDate>
+            <title>Rivian Is Catching Up to Tesla Faster Than You Might Think</title>
+        </item>
+        <item>
+            <description>Bitcoin is currently experiencing its steepest sell-off since 2022.</description>
+            <guid isPermaLink="false">186bac92-1c58-32e0-b719-2ec3057d6034</guid>
+            <link>https://www.fool.com/investing/2026/12/19/should-buy-bitcoin-while-under-usd50-000-answer-might-shock-you/?.tsrc=rss</link>
+            <pubDate>Sat, 19 Dec 2026 13:20:02 +0000</pubDate>
+            <title>Should You Buy Bitcoin While It's Under $50,000? The Answer Might Shock You.</title>
+        </item>
+        <item>
+            <description>Key TakeawaysA reported internal memo puts training an AI model “in the same class as today’s leaders” among Meta’s 2027 goals, along with launching Muse for Enterprise in the first half of the year. That goal admits Meta’s models trail rivals such as Alphabet’s Gemini, and catching up points to more capital spending in 2027.</description>
+            <guid isPermaLink="false">32121e9d-0c88-379b-a38e-14d3823c42df</guid>
+            <link>https://www.tikr.com/blog/metas-2027-plan-is-to-train-a-model-in-the-same-class-as-todays-leaders-metas-capex-isnt-done?ref=yahoofinance&amp;tlnk=yf-261219-r6mj7749&amp;.tsrc=rss</link>
+            <pubDate>Sat, 19 Dec 2026 13:06:37 +0000</pubDate>
+            <title>Meta’s 2027 Plan Is to Train a Model “in the Same Class as Today’s Leaders.” Meta’s Capex Isn’t Done</title>
+        </item>
+        <item>
+            <description>The market has had a powerful three-day advance. CrowdStrike, Tesla and SpaceX lead 17 stocks in buy zones.</description>
+            <guid isPermaLink="false">1bf633b0-01d8-34d0-bb8b-ab2c3d19cc98</guid>
+            <link>https://finance.yahoo.com/m/1bf633b0-01d8-34d0-bb8b-ab2c3d19cc98/dow-jones-futures%3A-market-has.html?.tsrc=rss</link>
+            <pubDate>Sat, 19 Dec 2026 13:03:42 +0000</pubDate>
+            <title>Dow Jones Futures: Market Has Best 3 Days Since April 2025; CrowdStrike, Tesla, SpaceX Among 17 Buys</title>
+        </item>
+        <item>
+            <description>While Oracle's data center deal with OpenAI is the big news, there's a lot to like about the stock even if you ignore that deal.</description>
+            <guid isPermaLink="false">b2565ca4-e075-365a-9043-350e2e1e531d</guid>
+            <link>https://www.fool.com/investing/2026/12/19/oracle-is-down-by-50-this-year-but-now-might-be-the-best-time-to-buy/?.tsrc=rss</link>
+            <pubDate>Sat, 19 Dec 2026 16:00:02 +0000</pubDate>
+            <title>Oracle Is Down by 50% This Year, but Now Might Be the Best Time to Buy</title>
+        </item>
+        <item>
+            <description>The nation's largest grid operator just warned it may have to cut power to data centers next summer to prevent rolling outages. Here are three regulated utilities turning that electricity crunch into growing dividends for 2027 and beyond.</description>
+            <guid isPermaLink="false">09e4f4d0-d8e5-30a1-8ee6-bd44415cb64a</guid>
+            <link>https://www.fool.com/investing/2026/12/19/america-s-biggest-power-grid-just-warned-of-2027-ai-blackouts-3-dividend-stocks-getting-paid-to-keep-the-lights-on/?.tsrc=rss</link>
+            <pubDate>Sat, 19 Dec 2026 15:33:02 +0000</pubDate>
+            <title>America's Biggest Power Grid Just Warned of 2027 AI Blackouts: 3 Dividend Stocks Getting Paid to Keep the Lights On</title>
+        </item>
+        <item>
+            <description>Tackle these items to boost your retirement confidence.</description>
+            <guid isPermaLink="false">32495efe-0c96-318d-a95e-826e5b8417ab</guid>
+            <link>https://www.fool.com/retirement/2026/12/19/retiring-in-2027-your-last-minute-checklist/?.tsrc=rss</link>
+            <pubDate>Sat, 19 Dec 2026 15:29:02 +0000</pubDate>
+            <title>Retiring in 2027? Your Last-Minute Checklist</title>
+        </item>
+        <item>
+            <description>Wall Street will remember 2026 as the year the artificial intelligence trade cracked — at least temporarily.</description>
+            <guid isPermaLink="false">619a052b-f408-30ea-896f-fd8a84d8e22d</guid>
+            <link>https://finance.yahoo.com/technology/ai/articles/ai-breather-bust-4-5-140000221.html?.tsrc=rss</link>
+            <pubDate>Sat, 19 Dec 2026 14:00:00 +0000</pubDate>
+            <title>AI Breather or Bust? A $4.5 Trillion Debate Looms Over Market</title>
+        </item>
+        <language>en-US</language>
+        <lastBuildDate>Sat, 19 Dec 2026 18:03:45 +0000</lastBuildDate>
+        <link>http://finance.yahoo.com/q/h?s=NVDA</link>
+        <title>Yahoo! Finance: NVDA News</title>
+    </channel>
+</rss>
