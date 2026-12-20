@@ -17,7 +17,7 @@ from app.predict import run_ai
 ROOT = Path(__file__).parent.parent
 DATABASE = ROOT / "data.db"
 WATCHLIST = ROOT / "watchlist.txt"
-EVERY = 300  # seconds between checks
+EVERY = 900  # seconds between checks
 PRICES_FOR = timedelta(days=21)  # keep fetching a company's prices this long after its latest prediction
 
 log = logging.getLogger("uvicorn.error")
